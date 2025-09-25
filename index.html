@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Younghunnid Reaction app</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0d0d0d;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: #1a1a1a;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      color: #ffcc00;
+    }
+    #welcome {
+      text-align: center;
+      padding: 15px 20px;
+      font-size: 1.2em;
+      color: #fff;
+      background: #222;
+    }
+    #follow {
+      text-align: center;
+      padding: 15px 20px;
+      font-size: 1.1em;
+      color: #fff;
+      background: #111;
+    }
+    #follow a {
+      display: inline-block;
+      margin: 10px;
+      padding: 10px 20px;
+      background: #ffcc00;
+      color: #000;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    #follow a:hover {
+      background: #ffaa00;
+    }
+    #video-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      flex: 1;
+    }
+    .video-card {
+      background: #1a1a1a;
+      border-radius: 10px;
+      padding: 10px;
+      overflow: hidden;
+    }
+    iframe {
+      width: 100%;
+      height: 200px;
+      border: none;
+      border-radius: 10px;
+    }
+    footer {
+      background: #111;
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9em;
+      color: #aaa;
+    }
+    @media(max-width: 600px){
+      #welcome {
+        font-size: 1em;
+      }
+      #follow {
+        font-size: 1em;
+      }
+      iframe {
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎬 Younghunnid Reaction Videos</h1>
+  </header>
+
+  <div id="welcome">
+    Welcome to Younghunnid Reaction Videos! With this app, you get the latest music reaction videos.
+  </div>
+
+  <div id="follow">
+    Follow & Subscribe for more videos!<br>
+    <a href="https://www.youtube.com/@YounghunnidWorld" target="_blank">Subscribe on YouTube</a>
+    <a href="https://www.instagram.com/younghunnid1/
+
+" target="_blank">Follow on Instagram</a>
+    <a href="https://web.facebook.com/young.hunnid.2025" target="_blank">Follow on Facebook</a>
+  </div>
+
+  <section id="video-list"></section>
+
+  <footer>
+    © 2025 Younghunnid | Developed by Younghunnid
+  </footer>
+
+  <script>
+    // Preloaded embed links (read-only)
+    const videos = [
+      "https://www.youtube.com/embed/3rxe7gUWibY?",
+      "https://www.youtube.com/embed/VBQdTnACHFU?",
+      "https://www.youtube.com/embed/mUfwL0Mcn1A?",
+      "https://www.youtube.com/embed/T0k8BOcgEHk",
+      "https://www.youtube.com/embed/WIR7luwd1Mc?",
+      "https://www.youtube.com/embed/QQeW62WfxaE?",
+      "https://www.youtube.com/embed/Ky7W2pUq62A?",
+      "https://www.youtube.com/embed/VBQdTnACHFU?",
+      "https://www.youtube.com/embed/r9c9XAyg47A?",
+      "https://www.youtube.com/embed/3rxe7gUWibY?"
+    ];
+
+    function renderVideos() {
+      const videoList = document.getElementById("video-list");
+      videos.forEach(embedUrl => {
+        const card = document.createElement("div");
+        card.classList.add("video-card");
+        card.innerHTML = `<iframe src="${embedUrl}" allowfullscreen></iframe>`;
+        videoList.appendChild(card);
+      });
+    }
+
+    // Render videos on page load
+    renderVideos();
+  </script>
+</body>
+</html>
